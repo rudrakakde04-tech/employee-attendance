@@ -2,6 +2,8 @@
 
 A responsive web application designed to streamline employee attendance tracking, manage wage calculations, and oversee workforce records with real-time cloud synchronization.
 
+🌐 **Live Website:** [Employee-Attendance](https://employee-attendance-398b0.web.app/index.html)
+
 ## 🚀 Features
 
 * **User Authentication:** Secure login, user registration (`signup.html`), and password recovery (`forgot-password.html`) powered by Firebase Authentication.
