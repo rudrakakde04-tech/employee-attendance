@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - WorkTime Tracker</title>
+    <link rel="stylesheet" href="style.css?v=19">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <div class="mobile-header">
+            <h2 style="margin:0; font-size: 20px; color: var(--primary-color);">WorkTime</h2>
+            <button id="mobile-logout-btn" class="btn btn-secondary btn-small" style="font-size: 12px; padding: 6px 12px; width: auto;">Log Out</button>
+        </div>
+        <aside class="sidebar">
+            <h2 class="logo">WorkTime</h2>
+            <ul class="nav-links">
+                <li class="nav-item"><a href="#" class="active" id="nav-employees">Employees & Attendance</a></li>
+                <li class="nav-item"><a href="#" id="nav-wages">Calculate Wages</a></li>
+            </ul>
+            <div class="user-info">
+                <div class="user-email" id="user-email">Loading...</div>
+                <button id="logout-btn" class="btn btn-secondary btn-small">Log Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Employees & Attendance View -->
+            <div id="view-employees">
+                <div class="header">
+                    <h1>Manage Employees</h1>
+                    <button id="btn-add-employee" class="btn btn-primary" style="width: auto;">+ Add Employee</button>
+                </div>
+
+                <div class="card">
+                    <div class="header" style="margin-bottom: 20px; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <h3 style="margin: 0; font-weight: 500;">Attendance Date:</h3>
+                            <input type="date" id="attendance-date" style="padding: 6px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-family: inherit; font-size: 14px; background: var(--input-bg); color: var(--text-main);">
+                        </div>
+                        <div style="flex: 1; min-width: 200px; max-width: 300px; display: flex; justify-content: flex-end;">
+                            <input type="text" id="employee-search" placeholder="Search employee..." style="width: 100%; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-family: inherit; font-size: 14px; background: var(--input-bg); color: var(--text-main);">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="employees-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                    <th>Mark Attendance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employees-tbody">
+                                <tr><td colspan="6" style="text-align: center;">Loading employees...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wage Calculation View -->
+            <div id="view-wages" class="hidden">
+                <div class="header">
+                    <h1>Calculate Wages</h1>
+                </div>
+
+                <div class="card">
+                    <form id="wage-filter-form" style="display: flex; gap: 16px; align-items: flex-end; margin-bottom: 24px;">
+                        <div class="input-group" style="margin-bottom: 0; flex: 1;">
+                            <label for="wage-month">Month</label>
+                            <input type="month" id="wage-month" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: auto;">Calculate</button>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table id="wages-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee Name</th>
+                                    <th>1 Day Wage</th>
+                                    <th colspan="2">Total Days</th>
+                                    <th>Total Earnings</th>
+                                    <th>Advances</th>
+                                    <th>Net Payable</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="wages-tbody">
+                                <tr><td colspan="5" style="text-align: center;">Select a month to calculate wages</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="mobile-nav">
+            <button class="mobile-nav-item active" id="mobile-nav-employees">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <span>Attendance</span>
+            </button>
+            <button class="mobile-nav-item" id="mobile-nav-wages">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+                <span>Wages</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div class="modal" id="employee-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Employee</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <form id="employee-form">
+                <div class="input-group">
+                    <label for="emp-name">Full Name</label>
+                    <input type="text" id="emp-name" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label for="emp-contact">Contact Number</label>
+                    <input type="tel" id="emp-contact" placeholder="+91 9876543210">
+                </div>
+                <div class="input-group">
+                    <label for="emp-location">Location</label>
+                    <input type="text" id="emp-location" placeholder="Site Name or City">
+                </div>
+                    <div class="input-group" style="display: flex; gap: 16px;">
+                        <div style="flex: 1;">
+                            <label for="emp-wage-05">0.5 Day Wage (₹)</label>
+                            <input type="number" id="emp-wage-05" min="0" step="0.01" placeholder="250.00">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="emp-wage-10">1 Day Wage (₹)</label>
+                            <input type="number" id="emp-wage-10" required min="0" step="0.01" placeholder="500.00">
+                        </div>
+                    </div>
+                    <div class="input-group" style="display: flex; gap: 16px;">
+                        <div style="flex: 1;">
+                            <label for="emp-wage-15">1.5 Day Wage (₹)</label>
+                            <input type="number" id="emp-wage-15" min="0" step="0.01" placeholder="750.00">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="emp-wage-20">2 Day Wage (₹)</label>
+                            <input type="number" id="emp-wage-20" min="0" step="0.01" placeholder="1000.00">
+                        </div>
+                    </div>
+                    <div class="input-group" style="display: flex; gap: 16px;">
+                        <div style="flex: 1;">
+                            <label for="emp-wage-25">2.5 Day Wage (₹)</label>
+                            <input type="number" id="emp-wage-25" min="0" step="0.01" placeholder="1250.00">
+                        </div>
+                        <div style="flex: 1;"></div>
+                    </div>
+                <button type="submit" class="btn btn-primary">Save Employee</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div class="modal" id="calendar-modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="calendar-title">Attendance Calendar</h2>
+                <button class="close-btn" id="close-calendar">&times;</button>
+            </div>
+            <div id="calendar-grid" class="calendar-grid">
+                <!-- Grid items generated by JS -->
+            </div>
+        </div>
+    </div>
+    <!-- Advance Modal -->
+    <div class="modal" id="advance-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="advance-title">Give Advance</h2>
+                <button class="close-btn" id="close-advance">&times;</button>
+            </div>
+            <form id="advance-form">
+                <div class="input-group">
+                    <label for="adv-date">Date</label>
+                    <input type="date" id="adv-date" required>
+                </div>
+                <div class="input-group">
+                    <label for="adv-amount">Amount (₹)</label>
+                    <input type="number" id="adv-amount" required min="1" step="0.01" placeholder="500.00">
+                </div>
+                <div class="input-group">
+                    <label for="adv-note">Note (Optional)</label>
+                    <input type="text" id="adv-note" placeholder="E.g. Festival advance">
+                </div>
+                <button type="submit" class="btn btn-primary" style="background: var(--warning-color);">Save Advance</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div class="modal" id="summary-modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="summary-title">Employee Summary</h2>
+                <button class="close-btn" id="close-summary">&times;</button>
+            </div>
+            <div id="summary-content" style="margin-top: 20px;">
+                <!-- Summary generated by JS -->
+            </div>
+        </div>
+    </div>
+    <script type="module" src="firebase-config.js?v=18"></script>
+    <script type="module" src="dashboard.js?v=18"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                for(let registration of registrations) {
+                    registration.unregister();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
